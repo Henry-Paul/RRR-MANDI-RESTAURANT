@@ -40,6 +40,7 @@
             text-align: center;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
             border-bottom: 5px solid var(--secondary);
+            position: relative;
         }
 
         .logo {
@@ -80,6 +81,44 @@
 
         .tab:hover:not(.active) {
             background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .cart-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            background-color: var(--secondary);
+            color: var(--primary);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .cart-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #ff4444;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
         }
 
         .menu-section {
@@ -198,6 +237,41 @@
             font-weight: 600;
         }
 
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 15px;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        .quantity-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+
+        .quantity-btn:hover {
+            background-color: #a52a2a;
+        }
+
+        .quantity-display {
+            font-weight: 600;
+            font-size: 1.1rem;
+            min-width: 30px;
+            text-align: center;
+        }
+
         .contact-info {
             background-color: var(--primary);
             color: white;
@@ -231,6 +305,172 @@
             border-top: 1px solid #eee;
         }
 
+        /* Cart Modal */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .cart-content {
+            background-color: white;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 800px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .close-cart {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--gray);
+            transition: color 0.3s ease;
+        }
+
+        .close-cart:hover {
+            color: var(--primary);
+        }
+
+        .cart-title {
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary);
+        }
+
+        .cart-items {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-details {
+            flex-grow: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+        }
+
+        .cart-item-quantity button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .cart-item-quantity span {
+            margin: 0 10px;
+            font-weight: 600;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .cart-item-total {
+            font-weight: 700;
+            color: var(--primary);
+            min-width: 80px;
+            text-align: right;
+        }
+
+        .cart-summary {
+            border-top: 2px solid var(--secondary);
+            padding-top: 20px;
+            margin-top: 20px;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .cart-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .cart-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .clear-cart {
+            background-color: #f8f8f8;
+            color: var(--gray);
+            border: 1px solid #ddd;
+        }
+
+        .clear-cart:hover {
+            background-color: #eee;
+        }
+
+        .checkout-btn {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .checkout-btn:hover {
+            background-color: #a52a2a;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 30px;
+            color: var(--gray);
+        }
+
+        .empty-cart i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #ddd;
+        }
+
         @media (max-width: 768px) {
             .items-container {
                 grid-template-columns: 1fr;
@@ -245,6 +485,20 @@
             .logo {
                 font-size: 2.5rem;
             }
+            
+            .cart-content {
+                width: 95%;
+                padding: 20px;
+            }
+            
+            .cart-actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .cart-btn {
+                width: 100%;
+            }
         }
     </style>
 </head>
@@ -256,6 +510,10 @@
             <div class="nav-tabs">
                 <div class="tab active" data-target="family-restaurant">Family Restaurant</div>
                 <div class="tab" data-target="mandi">RRR Mandi</div>
+            </div>
+            <div class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <div class="cart-count">0</div>
             </div>
         </div>
     </header>
@@ -276,18 +534,38 @@
                     <div class="item-card">
                         <div class="item-name">Veg Manchuria</div>
                         <div class="item-price">₹149</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="veg-manchuria">-</button>
+                            <span class="quantity-display" data-id="veg-manchuria">0</span>
+                            <button class="quantity-btn plus-btn" data-id="veg-manchuria">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Baby Corn Manchuria</div>
                         <div class="item-price">₹219</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="baby-corn-manchuria">-</button>
+                            <span class="quantity-display" data-id="baby-corn-manchuria">0</span>
+                            <button class="quantity-btn plus-btn" data-id="baby-corn-manchuria">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Chili Mushroom</div>
                         <div class="item-price">₹199</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="chili-mushroom">-</button>
+                            <span class="quantity-display" data-id="chili-mushroom">0</span>
+                            <button class="quantity-btn plus-btn" data-id="chili-mushroom">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Paneer 65</div>
                         <div class="item-price">₹219</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="paneer-65">-</button>
+                            <span class="quantity-display" data-id="paneer-65">0</span>
+                            <button class="quantity-btn plus-btn" data-id="paneer-65">+</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -300,10 +578,20 @@
                     <div class="item-card">
                         <div class="item-name">Fish Manchuria</div>
                         <div class="item-price">₹269</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="fish-manchuria">-</button>
+                            <span class="quantity-display" data-id="fish-manchuria">0</span>
+                            <button class="quantity-btn plus-btn" data-id="fish-manchuria">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Pepper Fish</div>
                         <div class="item-price">₹269</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="pepper-fish">-</button>
+                            <span class="quantity-display" data-id="pepper-fish">0</span>
+                            <button class="quantity-btn plus-btn" data-id="pepper-fish">+</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -316,10 +604,20 @@
                     <div class="item-card">
                         <div class="item-name">Golden Prawns</div>
                         <div class="item-price">₹299</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="golden-prawns">-</button>
+                            <span class="quantity-display" data-id="golden-prawns">0</span>
+                            <button class="quantity-btn plus-btn" data-id="golden-prawns">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Garlic Prawns</div>
                         <div class="item-price">₹299</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="garlic-prawns">-</button>
+                            <span class="quantity-display" data-id="garlic-prawns">0</span>
+                            <button class="quantity-btn plus-btn" data-id="garlic-prawns">+</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -332,14 +630,29 @@
                     <div class="item-card">
                         <div class="item-name">Chicken Lollipop</div>
                         <div class="item-price">₹249</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="chicken-lollipop">-</button>
+                            <span class="quantity-display" data-id="chicken-lollipop">0</span>
+                            <button class="quantity-btn plus-btn" data-id="chicken-lollipop">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Chicken 65</div>
                         <div class="item-price">₹269</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="chicken-65">-</button>
+                            <span class="quantity-display" data-id="chicken-65">0</span>
+                            <button class="quantity-btn plus-btn" data-id="chicken-65">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Crispy Chicken</div>
                         <div class="item-price">₹249</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="crispy-chicken">-</button>
+                            <span class="quantity-display" data-id="crispy-chicken">0</span>
+                            <button class="quantity-btn plus-btn" data-id="crispy-chicken">+</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -352,30 +665,65 @@
                     <div class="item-card">
                         <div class="item-name">Veg Fried Rice</div>
                         <div class="item-price">₹119</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="veg-fried-rice">-</button>
+                            <span class="quantity-display" data-id="veg-fried-rice">0</span>
+                            <button class="quantity-btn plus-btn" data-id="veg-fried-rice">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Kaju Fried Rice</div>
                         <div class="item-price">₹169</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="kaju-fried-rice">-</button>
+                            <span class="quantity-display" data-id="kaju-fried-rice">0</span>
+                            <button class="quantity-btn plus-btn" data-id="kaju-fried-rice">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Paneer Fried Rice</div>
                         <div class="item-price">₹149</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="paneer-fried-rice">-</button>
+                            <span class="quantity-display" data-id="paneer-fried-rice">0</span>
+                            <button class="quantity-btn plus-btn" data-id="paneer-fried-rice">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Veg Noodles</div>
                         <div class="item-price">₹119</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="veg-noodles">-</button>
+                            <span class="quantity-display" data-id="veg-noodles">0</span>
+                            <button class="quantity-btn plus-btn" data-id="veg-noodles">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Chicken Fried Rice</div>
                         <div class="item-price">₹149</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="chicken-fried-rice">-</button>
+                            <span class="quantity-display" data-id="chicken-fried-rice">0</span>
+                            <button class="quantity-btn plus-btn" data-id="chicken-fried-rice">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Schezwan Chicken Fried Rice</div>
                         <div class="item-price">₹169</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="schezwan-chicken-fried-rice">-</button>
+                            <span class="quantity-display" data-id="schezwan-chicken-fried-rice">0</span>
+                            <button class="quantity-btn plus-btn" data-id="schezwan-chicken-fried-rice">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Mix Non-Veg Fried Rice</div>
                         <div class="item-price">₹199</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="mix-non-veg-fried-rice">-</button>
+                            <span class="quantity-display" data-id="mix-non-veg-fried-rice">0</span>
+                            <button class="quantity-btn plus-btn" data-id="mix-non-veg-fried-rice">+</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -388,14 +736,29 @@
                     <div class="item-card">
                         <div class="item-name">Veg Biryani (single)</div>
                         <div class="item-price">₹139</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="veg-biryani-single">-</button>
+                            <span class="quantity-display" data-id="veg-biryani-single">0</span>
+                            <button class="quantity-btn plus-btn" data-id="veg-biryani-single">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Paneer Biryani (single)</div>
                         <div class="item-price">₹179</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="paneer-biryani-single">-</button>
+                            <span class="quantity-display" data-id="paneer-biryani-single">0</span>
+                            <button class="quantity-btn plus-btn" data-id="paneer-biryani-single">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Kaju Biryani (single)</div>
                         <div class="item-price">₹199</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="kaju-biryani-single">-</button>
+                            <span class="quantity-display" data-id="kaju-biryani-single">0</span>
+                            <button class="quantity-btn plus-btn" data-id="kaju-biryani-single">+</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -408,23 +771,48 @@
                     <div class="item-card">
                         <div class="item-name">Chicken Biryani (single)</div>
                         <div class="item-price">₹140</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="chicken-biryani-single">-</button>
+                            <span class="quantity-display" data-id="chicken-biryani-single">0</span>
+                            <button class="quantity-btn plus-btn" data-id="chicken-biryani-single">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Chicken Biryani (Family)</div>
                         <div class="item-price">₹539</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="chicken-biryani-family">-</button>
+                            <span class="quantity-display" data-id="chicken-biryani-family">0</span>
+                            <button class="quantity-btn plus-btn" data-id="chicken-biryani-family">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Fried Piece Biryani (single)</div>
                         <div class="item-price">₹179</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="fried-piece-biryani-single">-</button>
+                            <span class="quantity-display" data-id="fried-piece-biryani-single">0</span>
+                            <button class="quantity-btn plus-btn" data-id="fried-piece-biryani-single">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Fried Piece Biryani (Family)</div>
                         <div class="item-price">₹569</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="fried-piece-biryani-family">-</button>
+                            <span class="quantity-display" data-id="fried-piece-biryani-family">0</span>
+                            <button class="quantity-btn plus-btn" data-id="fried-piece-biryani-family">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">RRR SPL Chicken Biryani</div>
                         <div class="item-price">₹349</div>
                         <div class="item-badge">Special</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="rrr-spl-chicken-biryani">-</button>
+                            <span class="quantity-display" data-id="rrr-spl-chicken-biryani">0</span>
+                            <button class="quantity-btn plus-btn" data-id="rrr-spl-chicken-biryani">+</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -437,10 +825,20 @@
                     <div class="item-card">
                         <div class="item-name">Mutton Biryani (single)</div>
                         <div class="item-price">₹219</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="mutton-biryani-single">-</button>
+                            <span class="quantity-display" data-id="mutton-biryani-single">0</span>
+                            <button class="quantity-btn plus-btn" data-id="mutton-biryani-single">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Mutton Biryani (Family)</div>
                         <div class="item-price">₹769</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="mutton-biryani-family">-</button>
+                            <span class="quantity-display" data-id="mutton-biryani-family">0</span>
+                            <button class="quantity-btn plus-btn" data-id="mutton-biryani-family">+</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -453,18 +851,38 @@
                     <div class="item-card">
                         <div class="item-name">Fish Biryani (single)</div>
                         <div class="item-price">₹199</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="fish-biryani-single">-</button>
+                            <span class="quantity-display" data-id="fish-biryani-single">0</span>
+                            <button class="quantity-btn plus-btn" data-id="fish-biryani-single">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Fish Biryani (Full)</div>
                         <div class="item-price">₹379</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="fish-biryani-full">-</button>
+                            <span class="quantity-display" data-id="fish-biryani-full">0</span>
+                            <button class="quantity-btn plus-btn" data-id="fish-biryani-full">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Prawns Biryani (single)</div>
                         <div class="item-price">₹219</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="prawns-biryani-single">-</button>
+                            <span class="quantity-display" data-id="prawns-biryani-single">0</span>
+                            <button class="quantity-btn plus-btn" data-id="prawns-biryani-single">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Prawns Biryani (Full)</div>
                         <div class="item-price">₹399</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="prawns-biryani-full">-</button>
+                            <span class="quantity-display" data-id="prawns-biryani-full">0</span>
+                            <button class="quantity-btn plus-btn" data-id="prawns-biryani-full">+</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -477,14 +895,29 @@
                     <div class="item-card">
                         <div class="item-name">Double Ka Meetha</div>
                         <div class="item-price">₹49</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="double-ka-meetha">-</button>
+                            <span class="quantity-display" data-id="double-ka-meetha">0</span>
+                            <button class="quantity-btn plus-btn" data-id="double-ka-meetha">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Apricot Delight</div>
                         <div class="item-price">₹119</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="apricot-delight">-</button>
+                            <span class="quantity-display" data-id="apricot-delight">0</span>
+                            <button class="quantity-btn plus-btn" data-id="apricot-delight">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Kunafa</div>
                         <div class="item-price">₹249</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="kunafa">-</button>
+                            <span class="quantity-display" data-id="kunafa">0</span>
+                            <button class="quantity-btn plus-btn" data-id="kunafa">+</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -504,14 +937,29 @@
                     <div class="item-card">
                         <div class="item-name">Chicken Mandi (1pc)</div>
                         <div class="item-price">₹239</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="chicken-mandi-1pc">-</button>
+                            <span class="quantity-display" data-id="chicken-mandi-1pc">0</span>
+                            <button class="quantity-btn plus-btn" data-id="chicken-mandi-1pc">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Chicken Mandi (2pc)</div>
                         <div class="item-price">₹399</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="chicken-mandi-2pc">-</button>
+                            <span class="quantity-display" data-id="chicken-mandi-2pc">0</span>
+                            <button class="quantity-btn plus-btn" data-id="chicken-mandi-2pc">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Chicken Mandi (3pc)</div>
                         <div class="item-price">₹619</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="chicken-mandi-3pc">-</button>
+                            <span class="quantity-display" data-id="chicken-mandi-3pc">0</span>
+                            <button class="quantity-btn plus-btn" data-id="chicken-mandi-3pc">+</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -524,14 +972,29 @@
                     <div class="item-card">
                         <div class="item-name">Crispy Chicken Mandi (1pc)</div>
                         <div class="item-price">₹279</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="crispy-chicken-mandi-1pc">-</button>
+                            <span class="quantity-display" data-id="crispy-chicken-mandi-1pc">0</span>
+                            <button class="quantity-btn plus-btn" data-id="crispy-chicken-mandi-1pc">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Crispy Chicken Mandi (2pc)</div>
                         <div class="item-price">₹449</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="crispy-chicken-mandi-2pc">-</button>
+                            <span class="quantity-display" data-id="crispy-chicken-mandi-2pc">0</span>
+                            <button class="quantity-btn plus-btn" data-id="crispy-chicken-mandi-2pc">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Crispy Chicken Mandi (3pc)</div>
                         <div class="item-price">₹699</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="crispy-chicken-mandi-3pc">-</button>
+                            <span class="quantity-display" data-id="crispy-chicken-mandi-3pc">0</span>
+                            <button class="quantity-btn plus-btn" data-id="crispy-chicken-mandi-3pc">+</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -544,14 +1007,29 @@
                     <div class="item-card">
                         <div class="item-name">Chicken Juicy Mandi (1pc)</div>
                         <div class="item-price">₹279</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="chicken-juicy-mandi-1pc">-</button>
+                            <span class="quantity-display" data-id="chicken-juicy-mandi-1pc">0</span>
+                            <button class="quantity-btn plus-btn" data-id="chicken-juicy-mandi-1pc">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Chicken Juicy Mandi (2pc)</div>
                         <div class="item-price">₹449</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="chicken-juicy-mandi-2pc">-</button>
+                            <span class="quantity-display" data-id="chicken-juicy-mandi-2pc">0</span>
+                            <button class="quantity-btn plus-btn" data-id="chicken-juicy-mandi-2pc">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Chicken Juicy Mandi (3pc)</div>
                         <div class="item-price">₹699</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="chicken-juicy-mandi-3pc">-</button>
+                            <span class="quantity-display" data-id="chicken-juicy-mandi-3pc">0</span>
+                            <button class="quantity-btn plus-btn" data-id="chicken-juicy-mandi-3pc">+</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -564,14 +1042,29 @@
                     <div class="item-card">
                         <div class="item-name">Mutton Mandi (1pc)</div>
                         <div class="item-price">₹339</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="mutton-mandi-1pc">-</button>
+                            <span class="quantity-display" data-id="mutton-mandi-1pc">0</span>
+                            <button class="quantity-btn plus-btn" data-id="mutton-mandi-1pc">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Mutton Mandi (2pc)</div>
                         <div class="item-price">₹649</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="mutton-mandi-2pc">-</button>
+                            <span class="quantity-display" data-id="mutton-mandi-2pc">0</span>
+                            <button class="quantity-btn plus-btn" data-id="mutton-mandi-2pc">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Mutton Mandi (3pc)</div>
                         <div class="item-price">₹969</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="mutton-mandi-3pc">-</button>
+                            <span class="quantity-display" data-id="mutton-mandi-3pc">0</span>
+                            <button class="quantity-btn plus-btn" data-id="mutton-mandi-3pc">+</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -584,14 +1077,29 @@
                     <div class="item-card">
                         <div class="item-name">Mutton Juicy Mandi (1pc)</div>
                         <div class="item-price">₹369</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="mutton-juicy-mandi-1pc">-</button>
+                            <span class="quantity-display" data-id="mutton-juicy-mandi-1pc">0</span>
+                            <button class="quantity-btn plus-btn" data-id="mutton-juicy-mandi-1pc">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Mutton Juicy Mandi (2pc)</div>
                         <div class="item-price">₹679</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="mutton-juicy-mandi-2pc">-</button>
+                            <span class="quantity-display" data-id="mutton-juicy-mandi-2pc">0</span>
+                            <button class="quantity-btn plus-btn" data-id="mutton-juicy-mandi-2pc">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Mutton Juicy Mandi (3pc)</div>
                         <div class="item-price">₹999</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="mutton-juicy-mandi-3pc">-</button>
+                            <span class="quantity-display" data-id="mutton-juicy-mandi-3pc">0</span>
+                            <button class="quantity-btn plus-btn" data-id="mutton-juicy-mandi-3pc">+</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -604,18 +1112,38 @@
                     <div class="item-card">
                         <div class="item-name">Fish Mandi (1pc)</div>
                         <div class="item-price">₹319</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="fish-mandi-1pc">-</button>
+                            <span class="quantity-display" data-id="fish-mandi-1pc">0</span>
+                            <button class="quantity-btn plus-btn" data-id="fish-mandi-1pc">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Fish Mandi (2pc)</div>
                         <div class="item-price">₹599</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="fish-mandi-2pc">-</button>
+                            <span class="quantity-display" data-id="fish-mandi-2pc">0</span>
+                            <button class="quantity-btn plus-btn" data-id="fish-mandi-2pc">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Prawns Mandi (1 Person)</div>
                         <div class="item-price">₹319</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="prawns-mandi-1person">-</button>
+                            <span class="quantity-display" data-id="prawns-mandi-1person">0</span>
+                            <button class="quantity-btn plus-btn" data-id="prawns-mandi-1person">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Prawns Mandi (2 Person)</div>
                         <div class="item-price">₹599</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="prawns-mandi-2person">-</button>
+                            <span class="quantity-display" data-id="prawns-mandi-2person">0</span>
+                            <button class="quantity-btn plus-btn" data-id="prawns-mandi-2person">+</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -628,18 +1156,38 @@
                     <div class="item-card">
                         <div class="item-name">Tandoori Chicken Mandi (1Pc)</div>
                         <div class="item-price">₹260</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="tandoori-chicken-mandi-1pc">-</button>
+                            <span class="quantity-display" data-id="tandoori-chicken-mandi-1pc">0</span>
+                            <button class="quantity-btn plus-btn" data-id="tandoori-chicken-mandi-1pc">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Tandoori Chicken Mandi (2Pc)</div>
                         <div class="item-price">₹420</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="tandoori-chicken-mandi-2pc">-</button>
+                            <span class="quantity-display" data-id="tandoori-chicken-mandi-2pc">0</span>
+                            <button class="quantity-btn plus-btn" data-id="tandoori-chicken-mandi-2pc">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Tangdi Kebab Mandi (3Pc)</div>
                         <div class="item-price">₹399</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="tangdi-kebab-mandi-3pc">-</button>
+                            <span class="quantity-display" data-id="tangdi-kebab-mandi-3pc">0</span>
+                            <button class="quantity-btn plus-btn" data-id="tangdi-kebab-mandi-3pc">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Tangdi Kebab Mandi (6Pc)</div>
                         <div class="item-price">₹799</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="tangdi-kebab-mandi-6pc">-</button>
+                            <span class="quantity-display" data-id="tangdi-kebab-mandi-6pc">0</span>
+                            <button class="quantity-btn plus-btn" data-id="tangdi-kebab-mandi-6pc">+</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -652,18 +1200,38 @@
                     <div class="item-card">
                         <div class="item-name">Mix Veg Mandi (single)</div>
                         <div class="item-price">₹239</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="mix-veg-mandi-single">-</button>
+                            <span class="quantity-display" data-id="mix-veg-mandi-single">0</span>
+                            <button class="quantity-btn plus-btn" data-id="mix-veg-mandi-single">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Mix Veg Mandi (Full)</div>
                         <div class="item-price">₹399</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="mix-veg-mandi-full">-</button>
+                            <span class="quantity-display" data-id="mix-veg-mandi-full">0</span>
+                            <button class="quantity-btn plus-btn" data-id="mix-veg-mandi-full">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Paneer Mandi (single)</div>
                         <div class="item-price">₹279</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="paneer-mandi-single">-</button>
+                            <span class="quantity-display" data-id="paneer-mandi-single">0</span>
+                            <button class="quantity-btn plus-btn" data-id="paneer-mandi-single">+</button>
+                        </div>
                     </div>
                     <div class="item-card">
                         <div class="item-name">Paneer Mandi (Full)</div>
                         <div class="item-price">₹449</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus-btn" data-id="paneer-mandi-full">-</button>
+                            <span class="quantity-display" data-id="paneer-mandi-full">0</span>
+                            <button class="quantity-btn plus-btn" data-id="paneer-mandi-full">+</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -682,7 +1250,216 @@
         </div>
     </footer>
 
+    <!-- Cart Modal -->
+    <div class="cart-modal">
+        <div class="cart-content">
+            <span class="close-cart">&times;</span>
+            <h2 class="cart-title">Your Order</h2>
+            <div class="cart-items">
+                <!-- Cart items will be dynamically added here -->
+                <div class="empty-cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <p>Your cart is empty</p>
+                    <p>Add some delicious items from our menu</p>
+                </div>
+            </div>
+            <div class="cart-summary">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span class="total-amount">₹0</span>
+                </div>
+                <div class="cart-actions">
+                    <button class="cart-btn clear-cart">Clear Cart</button>
+                    <button class="cart-btn checkout-btn">Proceed to Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
+        // Cart functionality
+        const cart = {};
+        const cartCount = document.querySelector('.cart-count');
+        const cartItemsContainer = document.querySelector('.cart-items');
+        const totalAmount = document.querySelector('.total-amount');
+        const cartModal = document.querySelector('.cart-modal');
+        const closeCart = document.querySelector('.close-cart');
+        const clearCartBtn = document.querySelector('.clear-cart');
+        const checkoutBtn = document.querySelector('.checkout-btn');
+        const cartIcon = document.querySelector('.cart-icon');
+
+        // Initialize cart
+        function initCart() {
+            // Add event listeners to all plus and minus buttons
+            document.querySelectorAll('.plus-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const itemId = this.getAttribute('data-id');
+                    addToCart(itemId);
+                });
+            });
+
+            document.querySelectorAll('.minus-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const itemId = this.getAttribute('data-id');
+                    removeFromCart(itemId);
+                });
+            });
+
+            // Cart modal controls
+            cartIcon.addEventListener('click', openCart);
+            closeCart.addEventListener('click', closeCartModal);
+            clearCartBtn.addEventListener('click', clearCart);
+            checkoutBtn.addEventListener('click', checkout);
+
+            // Close modal when clicking outside
+            window.addEventListener('click', function(event) {
+                if (event.target === cartModal) {
+                    closeCartModal();
+                }
+            });
+        }
+
+        // Add item to cart
+        function addToCart(itemId) {
+            const itemElement = document.querySelector(`[data-id="${itemId}"]`).closest('.item-card');
+            const itemName = itemElement.querySelector('.item-name').textContent;
+            const itemPrice = parseInt(itemElement.querySelector('.item-price').textContent.replace('₹', ''));
+            
+            if (cart[itemId]) {
+                cart[itemId].quantity++;
+            } else {
+                cart[itemId] = {
+                    name: itemName,
+                    price: itemPrice,
+                    quantity: 1
+                };
+            }
+            
+            updateCartDisplay();
+            updateQuantityDisplay(itemId);
+        }
+
+        // Remove item from cart
+        function removeFromCart(itemId) {
+            if (cart[itemId]) {
+                cart[itemId].quantity--;
+                
+                if (cart[itemId].quantity <= 0) {
+                    delete cart[itemId];
+                }
+                
+                updateCartDisplay();
+                updateQuantityDisplay(itemId);
+            }
+        }
+
+        // Update quantity display on item card
+        function updateQuantityDisplay(itemId) {
+            const quantityDisplay = document.querySelector(`.quantity-display[data-id="${itemId}"]`);
+            if (quantityDisplay) {
+                quantityDisplay.textContent = cart[itemId] ? cart[itemId].quantity : 0;
+            }
+        }
+
+        // Update cart display
+        function updateCartDisplay() {
+            // Update cart count
+            const totalItems = Object.values(cart).reduce((total, item) => total + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            // Update cart items
+            cartItemsContainer.innerHTML = '';
+            
+            if (Object.keys(cart).length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <p>Your cart is empty</p>
+                        <p>Add some delicious items from our menu</p>
+                    </div>
+                `;
+                totalAmount.textContent = '₹0';
+                return;
+            }
+            
+            let total = 0;
+            
+            Object.keys(cart).forEach(itemId => {
+                const item = cart[itemId];
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div class="cart-item-details">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-price">₹${item.price}</div>
+                    </div>
+                    <div class="cart-item-quantity">
+                        <button class="minus-btn" data-id="${itemId}">-</button>
+                        <span>${item.quantity}</span>
+                        <button class="plus-btn" data-id="${itemId}">+</button>
+                    </div>
+                    <div class="cart-item-total">₹${itemTotal}</div>
+                `;
+                
+                cartItemsContainer.appendChild(cartItem);
+            });
+            
+            totalAmount.textContent = `₹${total}`;
+            
+            // Add event listeners to cart item buttons
+            cartItemsContainer.querySelectorAll('.plus-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const itemId = this.getAttribute('data-id');
+                    addToCart(itemId);
+                });
+            });
+            
+            cartItemsContainer.querySelectorAll('.minus-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const itemId = this.getAttribute('data-id');
+                    removeFromCart(itemId);
+                });
+            });
+        }
+
+        // Open cart modal
+        function openCart() {
+            cartModal.style.display = 'block';
+        }
+
+        // Close cart modal
+        function closeCartModal() {
+            cartModal.style.display = 'none';
+        }
+
+        // Clear cart
+        function clearCart() {
+            Object.keys(cart).forEach(itemId => {
+                delete cart[itemId];
+                updateQuantityDisplay(itemId);
+            });
+            updateCartDisplay();
+        }
+
+        // Checkout
+        function checkout() {
+            if (Object.keys(cart).length === 0) {
+                alert('Your cart is empty. Please add items to proceed.');
+                return;
+            }
+            
+            // In a real application, this would redirect to a checkout page
+            // For this demo, we'll just show an alert
+            const total = Object.values(cart).reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            alert(`Thank you for your order!\nTotal: ₹${total}\n\nThis is a demo. In a real application, you would be redirected to a payment page.`);
+            clearCart();
+            closeCartModal();
+        }
+
+        // Tab navigation
         document.addEventListener('DOMContentLoaded', function() {
             const tabs = document.querySelectorAll('.tab');
             const sections = document.querySelectorAll('.menu-section');
@@ -700,6 +1477,9 @@
                     document.getElementById(targetId).classList.add('active');
                 });
             });
+            
+            // Initialize cart functionality
+            initCart();
         });
     </script>
 </body>
